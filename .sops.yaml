@@ -1,0 +1,34 @@
+# .sops.yaml — sops creation rules (safe to commit; contains only PUBLIC keys)
+#
+# Every secret in secrets/*.yaml is encrypted to the recipients listed below.
+# - "admin" keys are humans who can EDIT secrets (your laptop's ~/.config/sops/age/keys.txt).
+# - "hosts" keys are machines that can only DECRYPT at boot (derived from each
+#   host's SSH host key via `ssh-to-age`).
+#
+# After changing this file you MUST re-encrypt existing secrets so the new
+# recipient set takes effect:
+#     sops updatekeys secrets/secrets.yaml
+#
+# To add the server's real key:
+#     1. On the server:  cat /etc/ssh/ssh_host_ed25519_key.pub
+#     2. On your laptop:  echo '<that pubkey>' | ssh-to-age
+#     3. Paste the age1... result over the placeholder below, then run updatekeys.
+
+keys:
+  # --- Admins (can edit secrets) ---
+  - &admin_sam age1ncf7w7t08cj5gsmpndlkchaff0egf5p7ce0u8r9dkcdvddz0pfzssa5f4d
+
+  # --- Hosts (can only decrypt at boot) ---
+  - &host_laptop age1hpc9drm5mv3zpykjmllhvta0k0fvv2yqevch6uhglrl20t72pfzqy59808
+  # Uncomment once you've derived the server's real age key (see header),
+  # then add *host_server to the age list below and run `sops updatekeys`.
+  # - &host_server age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+creation_rules:
+  # All shared secrets are readable by every admin and every host.
+  - path_regex: secrets/secrets\.yaml$
+    key_groups:
+      - age:
+          - *admin_sam
+          - *host_laptop
+          # - *host_server   # uncomment after adding the server key above

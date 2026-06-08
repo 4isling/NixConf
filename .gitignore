@@ -1,0 +1,17 @@
+result
+result-*
+
+# --- Secrets: never commit private key material or decrypted output ---
+# age/sops identities (private keys). These live in ~/.config/sops/age/ but
+# guard against any stray copies in-tree.
+*.age
+keys.txt
+age*.key
+*.agekey
+# decrypted secret dumps (the encrypted secrets/secrets.yaml IS committed; a
+# *.dec.yaml / plaintext sidecar is not)
+*.dec
+*.dec.*
+secrets/*.plain.*
+# sops temp files
+.sops.tmp*
