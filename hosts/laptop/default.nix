@@ -7,6 +7,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/desktop
+    ../../modules/nixos/desktop/hyprland.nix
   ];
 
   # Laptop-specific user groups

@@ -43,10 +43,11 @@
       };
 
       nixosConfigurations = {
-        # Laptop configuration (desktop environment enabled)
+        # Laptop configuration (Hyprland desktop)
         laptop = mkHost {
           hostname = "nixos-laptop";
           username = "sam";
+          host = "laptop";
           desktop = true;
         };
 
@@ -54,7 +55,15 @@
         server = mkHost {
           hostname = "nixos-server";
           username = "sam";
-          desktop = false;
+          host = "server";
+        };
+
+        # Main PC (GNOME desktop + gaming)
+        main_pc = mkHost {
+          hostname = "MainLinux";
+          username = "sam";
+          host = "main_pc";
+          desktop = true;
         };
       };
     };
