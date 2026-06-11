@@ -1,9 +1,9 @@
 # modules/nixos/desktop/default.nix
-# Desktop environment meta-module
+# Shared desktop configuration (DE-agnostic)
+# Each host imports its own DE module (gnome.nix, hyprland.nix, kde.nix)
 { config, pkgs, lib, ... }:
 {
   imports = [
-    ./hyprland.nix
     ./audio.nix
     ./fonts.nix
   ];
@@ -39,17 +39,10 @@
   };
 
   # Security for desktop
-  security = {
-    rtkit.enable = true;
-    pam.services.swaylock = {};
-  };
+  security.rtkit.enable = true;
 
   # Desktop utilities
   environment.systemPackages = with pkgs; [
-    # Wayland essentials
-    wl-clipboard
-    wev
-    wlr-randr
     # Qt Wayland support
     qt5.qtwayland
     qt6.qtwayland

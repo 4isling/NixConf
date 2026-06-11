@@ -30,6 +30,16 @@
     };
   };
 
+  # Swaylock PAM integration
+  security.pam.services.swaylock = {};
+
+  # Wayland essentials
+  environment.systemPackages = with pkgs; [
+    wl-clipboard
+    wev
+    wlr-randr
+  ];
+
   # Hyprland utilities
   environment.systemPackages = with pkgs; [
     waybar

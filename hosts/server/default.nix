@@ -7,10 +7,18 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/server
+    ../../modules/nixos/secrets
   ];
 
-  # Server-specific user groups
-  users.users.${username}.extraGroups = [ "podman" ];
+  # sops-nix for encrypted secrets (server only)
+  sops.secrets."users/${username}_password_hash".neededForUsers = true;
+
+  # Fully declarative accounts: password comes from sops, not passwd
+  users.mutableUsers = false;
+  users.users.${username} = {
+    hashedPasswordFile = config.sops.secrets."users/${username}_password_hash".path;
+    extraGroups = [ "podman" ];
+  };
 
   # Keep laptop running when lid is closed (it's a repurposed laptop)
   services.logind.settings.Login = {

@@ -1,19 +1,29 @@
 # lib/mkHost.nix
 # Helper function to create NixOS host configurations
 # This reduces duplication and makes adding new hosts easy
+#
+# Usage:
+#   mkHost {
+#     hostname = "nixos-laptop";
+#     username = "sam";
+#     host = "laptop";       # maps to hosts/laptop/
+#     desktop = true;
+#   };
 
 { inputs, system }:
 
 { hostname
 , username
-, desktop ? false  # Enable desktop environment
+, host          # Name of the directory under hosts/
+, desktop ? false
+, sops ? false  # Enable sops-nix secrets management
 }:
 
 let
-  pkgs = import inputs.nixpkgs {
-    inherit system;
-    config.allowUnfree = true;
-  };
+  hostPath = ../hosts + "/${host}";
+  sopsModules = if sops then [
+    inputs.sops-nix.nixosModules.sops
+  ] else [];
 in
 inputs.nixpkgs.lib.nixosSystem {
   inherit system;
@@ -22,12 +32,7 @@ inputs.nixpkgs.lib.nixosSystem {
     inherit inputs username desktop;
   };
 
-  modules = [
-    # Encrypted secrets (sops-nix). The host decrypts on boot using its
-    # SSH host key; see ../modules/nixos/secrets for the wiring.
-    inputs.sops-nix.nixosModules.sops
-    ../modules/nixos/secrets
-
+  modules = sopsModules ++ [
     # Stylix theming (system-wide)
     inputs.stylix.nixosModules.stylix
     ../themes/stylix.nix
@@ -36,9 +41,7 @@ inputs.nixpkgs.lib.nixosSystem {
     ../hosts/common
 
     # Host-specific configuration
-    (if desktop
-      then ../hosts/laptop
-      else ../hosts/server)
+    hostPath
 
     # Home Manager integration
     inputs.home-manager.nixosModules.home-manager
@@ -48,11 +51,7 @@ inputs.nixpkgs.lib.nixosSystem {
         useUserPackages = true;
         backupFileExtension = "backup";
         extraSpecialArgs = { inherit inputs username desktop; };
-        users.${username} = import (
-          if desktop
-            then ../hosts/laptop/home.nix
-            else ../hosts/server/home.nix
-        );
+        users.${username} = import (hostPath + "/home.nix");
       };
     }
 

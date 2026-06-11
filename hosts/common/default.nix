@@ -66,19 +66,7 @@
     description = lib.strings.toUpper (builtins.substring 0 1 username) + builtins.substring 1 (-1) username;
     shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" ];
-    # Password hash comes from the encrypted store, never from git.
-    hashedPasswordFile = config.sops.secrets."users/${username}_password_hash".path;
   };
-
-  # The login password lives in secrets/secrets.yaml. `neededForUsers` makes
-  # sops-nix decrypt it into /run/secrets-for-users *before* users are created,
-  # so the hash is present on the very first boot.
-  sops.secrets."users/${username}_password_hash".neededForUsers = true;
-
-  # Fully declarative accounts: the sops-managed hash is authoritative, so a
-  # stray `passwd` can't silently diverge a machine from this config. Change
-  # the password by editing secrets/secrets.yaml, not with passwd.
-  users.mutableUsers = false;
 
   # Enable zsh system-wide
   programs.zsh.enable = true;
