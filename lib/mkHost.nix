@@ -16,10 +16,14 @@
 , username
 , host          # Name of the directory under hosts/
 , desktop ? false
+, sops ? false  # Enable sops-nix secrets management
 }:
 
 let
   hostPath = ../hosts + "/${host}";
+  sopsModules = if sops then [
+    inputs.sops-nix.nixosModules.sops
+  ] else [];
 in
 inputs.nixpkgs.lib.nixosSystem {
   inherit system;
@@ -28,12 +32,7 @@ inputs.nixpkgs.lib.nixosSystem {
     inherit inputs username desktop;
   };
 
-  modules = [
-    # Encrypted secrets (sops-nix). The host decrypts on boot using its
-    # SSH host key; see ../modules/nixos/secrets for the wiring.
-    inputs.sops-nix.nixosModules.sops
-    ../modules/nixos/secrets
-
+  modules = sopsModules ++ [
     # Stylix theming (system-wide)
     inputs.stylix.nixosModules.stylix
     ../themes/stylix.nix

@@ -51,11 +51,12 @@
           desktop = true;
         };
 
-        # Server configuration (headless)
+        # Server configuration (headless, sops for secrets)
         server = mkHost {
           hostname = "nixos-server";
           username = "sam";
           host = "server";
+          sops = true;
         };
 
         # Main PC (GNOME desktop + gaming)
