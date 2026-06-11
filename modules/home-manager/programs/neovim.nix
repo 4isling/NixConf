@@ -14,11 +14,11 @@
       # Language servers
       lua-language-server
       nil  # Nix LSP
-      nodePackages.typescript-language-server
-      python311Packages.python-lsp-server
+      typescript-language-server
+      python3Packages.python-lsp-server
 
       # Formatters
-      nodePackages.prettier
+      prettier
       stylua
       black
 

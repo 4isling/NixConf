@@ -8,14 +8,15 @@
     # Shell
     ../../modules/home-manager/shell
 
-    # Desktop environment
-    ../../modules/home-manager/desktop
-
     # Programs
     ../../modules/home-manager/programs
 
     # Development tools
     ../../modules/home-manager/devtools
+
+    # Note: NOT importing ../../modules/home-manager/desktop
+    # That module is Hyprland-specific (waybar, wofi, dunst, keybinds)
+    # GNOME handles its own desktop config
   ];
 
   # ============================================
@@ -59,6 +60,6 @@
     firefox
     localsend
     discord-rpc
-    neofetch
+    fastfetch
   ];
 }

@@ -23,9 +23,9 @@
       mypy
 
       # Development tools
-      python311Packages.ipython
-      python311Packages.pytest
-      python311Packages.debugpy
+      python3Packages.ipython
+      python3Packages.pytest
+      python3Packages.debugpy
     ];
 
     # Python aliases
