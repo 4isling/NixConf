@@ -184,7 +184,7 @@
       enable = true;
       settings = {
 	user.name = "Sam";
-	user.email = "sam.rogeron@gmail.com";
+	user.email = "<email>";
         init.defaultBranch = "main";
         pull.rebase = false;
         push.autoSetupRemote = true;
