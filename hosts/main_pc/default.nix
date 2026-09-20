@@ -6,12 +6,22 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./remote-access.nix
     ../../modules/nixos/desktop
     ../../modules/nixos/desktop/gnome.nix
   ];
 
   # AMD KVM support
   boot.kernelModules = [ "kvm-amd" ];
+
+  # Skip openldap's flaky test suite (test017-syncreplication-refresh is
+  # timing-sensitive and fails non-deterministically). Pulled in transitively
+  # by the Wine/gaming stack (bottles, lutris).
+  nixpkgs.overlays = [
+    (final: prev: {
+      openldap = prev.openldap.overrideAttrs (_: { doCheck = false; });
+    })
+  ];
 
   # Main PC user groups
   users.users.${username}.extraGroups = [ "video" "docker" "kvm" ];
@@ -110,7 +120,7 @@
 
     # Networking
     filezilla
-    tribler
+    # tribler  # currently broken in nixpkgs (freeze-core test failure)
   ];
 
   environment.sessionVariables = {

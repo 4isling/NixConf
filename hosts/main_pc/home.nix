@@ -48,6 +48,8 @@
     };
 
     web.enable = true;
+
+    claude.enable = true;
   };
 
   # ============================================
@@ -62,4 +64,12 @@
     discord-rpc
     fastfetch
   ];
+
+  # Keep GNOME from auto-suspending so the machine stays reachable over
+  # WireGuard during the day (complements the systemd sleep-target masking
+  # in remote-access.nix).
+  dconf.settings."org/gnome/settings-daemon/plugins/power" = {
+    sleep-inactive-ac-type = "nothing";
+    sleep-inactive-battery-type = "nothing";
+  };
 }

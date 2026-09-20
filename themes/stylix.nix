@@ -15,8 +15,9 @@
     # Dark theme
     polarity = "dark";
 
-    # Or use a specific base16 scheme (uncomment to override auto-generation):
-    # base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+    # Force a specific base16 scheme (overrides wallpaper auto-generation).
+    # gruvbox-dark-hard = darkest variant (bg #1d2021). Swap "hard" -> "medium"/"soft" to lighten.
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
 
     # Font configuration
     fonts = {
