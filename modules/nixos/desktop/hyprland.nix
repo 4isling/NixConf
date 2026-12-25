@@ -33,15 +33,13 @@
   # Swaylock PAM integration
   security.pam.services.swaylock = {};
 
-  # Wayland essentials
   environment.systemPackages = with pkgs; [
+    # Wayland essentials
     wl-clipboard
     wev
     wlr-randr
-  ];
 
-  # Hyprland utilities
-  environment.systemPackages = with pkgs; [
+    # Hyprland utilities
     waybar
     wofi
     dunst
