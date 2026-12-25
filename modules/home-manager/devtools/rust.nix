@@ -18,6 +18,12 @@
       default = false;
       description = "Include Bevy game engine dependencies";
     };
+
+    includeEmbedded = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Include ESP32 (Xtensa) embedded flashing tools (espflash, espup, esp-generate)";
+    };
   };
 
   config = lib.mkIf config.my.devtools.rust.enable {
@@ -56,6 +62,14 @@
       rustlings
     ] ++ lib.optionals config.my.devtools.rust.includeZed [
       zed-editor
+    ] ++ lib.optionals config.my.devtools.rust.includeEmbedded [
+      # ESP32-S3 (Xtensa) flashing & monitoring. The Xtensa rustc/gcc/clang
+      # themselves come from `espup install` (no upstream Xtensa support);
+      # nix-ld (set in the host config) lets those prebuilt binaries run.
+      espflash       # flash + serial monitor (used as the `cargo run` runner)
+      espup          # installs/manages the Xtensa esp toolchain
+      esp-generate   # project templates (esp-generate --chip esp32s3 <name>)
+      pkg-config     # already present above, harmless if deduped
     ] ++ lib.optionals config.my.devtools.rust.includeBevy [
       # Bevy dependencies
       udev

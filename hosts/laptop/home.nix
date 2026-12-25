@@ -38,6 +38,7 @@
       enable = true;
       includeZed = true;
       includeBevy = true;
+      includeEmbedded = true;  # ESP32-S3 flashing tools (espflash/espup) for the LilyGO tracker
     };
 
     # Python - enable as needed

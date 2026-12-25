@@ -60,7 +60,10 @@
     pkg-config
   ];
 
-  # User account
+  # User account. NOTE: password is intentionally NOT managed here — the
+  # laptop keeps its existing (mutable) password. Only the headless server
+  # pulls its password from sops (see hosts/server/default.nix), because that
+  # config is public and must not ship a plaintext password.
   users.users.${username} = {
     isNormalUser = true;
     description = lib.strings.toUpper (builtins.substring 0 1 username) + builtins.substring 1 (-1) username;

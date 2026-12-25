@@ -20,10 +20,10 @@
       cat = "bat";
       cd = "z";
 
-      # NixOS
-      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#laptop";
-      rebuild-server = "sudo nixos-rebuild switch --flake /etc/nixos#server";
-      update = "nix flake update /etc/nixos";
+      # NixOS — source of truth is the git repo at ~/nixos (not /etc/nixos)
+      rebuild = "sudo nixos-rebuild switch --flake $HOME/nixos#laptop";
+      rebuild-server = "sudo nixos-rebuild switch --flake $HOME/nixos#server";
+      update = "nix flake update --flake $HOME/nixos";
 
       # Git
       g = "git";
@@ -43,6 +43,10 @@
       # Better history search
       bindkey '^[[A' history-search-backward
       bindkey '^[[B' history-search-forward
+
+      # ESP32 Xtensa toolchain (written by `espup install`). Only sourced if
+      # present, so shells stay clean on hosts where it isn't installed.
+      [ -f "$HOME/export-esp.sh" ] && source "$HOME/export-esp.sh"
     '';
 
     oh-my-zsh = {
